@@ -40,7 +40,7 @@ class OrderServiceTest {
 
     @Test
     public void orderWithNoItemsThrowsIllegalArgumentException() {
-        RuntimeException exception = assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(IllegalArgumentException.class, () -> {
                 orderService.createOrder(Collections.emptyList());
         });
     }
