@@ -42,4 +42,15 @@ class OrderServiceTest {
         assertFalse(actual.isEmpty());
     }
 
+    @Test
+    public void orderWithItemsGetsCreated() {
+        List<Item> expected = List.of(new Item(), new Item());
+        Order order = orderService.createOrder(List.of(new Item()));
+        List<Item> actual = order.getItems();
+
+        assertNotNull(actual);
+        assertFalse(actual.isEmpty());
+        assertEquals(expected, actual);
+    }
+
 }
