@@ -1,10 +1,13 @@
 package com.github.order_processor.service;
 
+import com.github.order_processor.model.Item;
 import com.github.order_processor.model.Order;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.internal.matchers.Or;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,6 +30,15 @@ class OrderServiceTest {
         Order actual = orderService.createOrder();
 
         assertNotNull(actual);
+    }
+
+    @Test
+    public void orderWithAnItemGetsCreated() {
+        Order order = orderService.createOrder();
+        List<Item> actual = order.getItems();
+
+        assertNotNull(actual);
+        assertFalse(actual.isEmpty());
     }
 
 }
