@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.internal.matchers.Or;
 
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,14 +28,14 @@ class OrderServiceTest {
 
     @Test
     public void orderWithNoItemsGetsCreated() {
-        Order actual = orderService.createOrder();
+        Order actual = orderService.createOrder(Collections.emptyList());
 
         assertNotNull(actual);
     }
 
     @Test
     public void orderWithAnItemGetsCreated() {
-        Order order = orderService.createOrder();
+        Order order = orderService.createOrder(List.of(new Item()));
         List<Item> actual = order.getItems();
 
         assertNotNull(actual);
