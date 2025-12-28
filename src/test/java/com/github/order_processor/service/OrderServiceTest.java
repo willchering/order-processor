@@ -45,7 +45,7 @@ class OrderServiceTest {
     @Test
     public void orderWithItemsGetsCreated() {
         List<Item> expected = List.of(new Item(), new Item());
-        Order order = orderService.createOrder(List.of(new Item()));
+        Order order = orderService.createOrder(expected);
         List<Item> actual = order.getItems();
 
         assertNotNull(actual);
