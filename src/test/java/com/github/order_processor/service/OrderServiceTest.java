@@ -5,6 +5,7 @@ import com.github.order_processor.model.Order;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.exceptions.misusing.InvalidUseOfMatchersException;
 import org.mockito.internal.matchers.Or;
 
 import java.util.Collections;
@@ -27,22 +28,6 @@ class OrderServiceTest {
     }
 
     @Test
-    public void orderWithNoItemsGetsCreated() {
-        Order actual = orderService.createOrder(Collections.emptyList());
-
-        assertNotNull(actual);
-    }
-
-    @Test
-    public void orderWithAnItemGetsCreated() {
-        Order order = orderService.createOrder(List.of(new Item()));
-        List<Item> actual = order.getItems();
-
-        assertNotNull(actual);
-        assertFalse(actual.isEmpty());
-    }
-
-    @Test
     public void orderWithItemsGetsCreated() {
         List<Item> expected = List.of(new Item(), new Item());
         Order order = orderService.createOrder(expected);
@@ -51,6 +36,13 @@ class OrderServiceTest {
         assertNotNull(actual);
         assertFalse(actual.isEmpty());
         assertEquals(expected, actual);
+    }
+
+    @Test
+    public void orderWithNoItemsThrowsIllegalArgumentException() {
+        RuntimeException exception = assertThrows(IllegalArgumentException.class, () -> {
+                orderService.createOrder(Collections.emptyList());
+        });
     }
 
 }
